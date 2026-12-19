@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -2628,8 +2627,13 @@ html[data-grid-boot] .ring-core { transition-delay: 560ms; }
 /* ─────────────────────────────────────────────────────────────────────────── */
 /* Continuous in-panel animation holds while its panel is offscreen. */
 [data-live="off"] :is(.tactical-dot, .incident-pip, .status-dot, .signal-dot, .dashboard-scan, .document-scan, .ring-segments, .ring-inner, .ring-core),
-[data-live="off"] :is(.incident-rail-fill, .arch-rail-fill, .architecture-node i)::after {
+[data-live="off"] :is(.incident-rail-fill, .arch-rail-fill, .architecture-node i)::after,
+[data-scrub="empty"] :is(.incident-rail-fill, .arch-rail-fill)::after {
   animation-play-state: paused !important;
+}
+/* The ring's float holds too; its scroll-driven exit has to keep tracking. */
+[data-live="off"] .identity-stage {
+  animation-play-state: paused, running !important;
 }
 
 /* Everything holds while the tab is hidden. */

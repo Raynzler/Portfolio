@@ -74,6 +74,11 @@ export default function RootLayout({
       style={{ scrollPaddingTop: `${SCROLL.headerOffset}px`, backgroundColor: '#05070A' }}
     >
       <body className="font-sans antialiased min-h-screen">
+        {/* The server HTML starts hidden, ready for the power-on sequence. With
+            no JavaScript to run it, show everything. */}
+        <noscript>
+          <style>{`[style*="opacity:0;"],[style$="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <SmoothScroller />
         <IdentityCursor />
         <DynamicFavicon />

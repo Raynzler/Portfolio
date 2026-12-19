@@ -338,7 +338,7 @@ function SentinelOperationalAssets({ inView }: { inView: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const reached = useInView(ref, { once: true, margin: "-15% 0px" })
   const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW_QUERY).matches, () => false)
-  const fullSize = narrow ? "/sentinelsol/graphs-slot.png" : "/sentinelsol/graphs-panels.png"
+  const fullSize = narrow ? "/sentinelsol/graphs-slot.webp" : "/sentinelsol/graphs-panels.webp"
 
   return (
     <motion.div
@@ -353,8 +353,12 @@ function SentinelOperationalAssets({ inView }: { inView: boolean }) {
         <div className="sentinel-visual-bar">
           <div className="flex items-center gap-3">
             <img
-              src="/sentinelsol/logo.png"
+              src="/sentinelsol/logo.webp"
               alt=""
+              width={20}
+              height={20}
+              loading="lazy"
+              decoding="async"
               className="h-5 w-5 object-contain opacity-85"
             />
             <span className="font-mono text-xs text-[rgba(230,241,255,0.76)]">
@@ -363,16 +367,18 @@ function SentinelOperationalAssets({ inView }: { inView: boolean }) {
           </div>
           <span className="subsystem-label">SNAPSHOT</span>
         </div>
-        {/* Real panels only: crops of the original snapshot (graphs.png, kept
-            unchanged), whose lower row is a mock. From 1024px the top row
+        {/* Real panels only: crops of the original snapshot
+            (docs/sentinelsol-dashboard.png), whose lower row is a mock. From 1024px the top row
             with both panels; below that the slot-progression panel alone, so
             its axis stays readable. Sizing lives in .sentinel-graph-frame. */}
         <div className="sentinel-graph-frame">
           <a href={fullSize} target="_blank" rel="noopener noreferrer" className="sentinel-graph-link">
             <picture>
-              <source media={NARROW_QUERY} srcSet="/sentinelsol/graphs-slot.png" />
+              <source media={NARROW_QUERY} srcSet="/sentinelsol/graphs-slot.webp" />
               <img
-                src="/sentinelsol/graphs-panels.png"
+                src="/sentinelsol/graphs-panels.webp"
+                loading="lazy"
+                decoding="async"
                 alt="Snapshot of the SentinelSOL Grafana dashboard fed by the Go telemetry daemon: node slot progression, with absolute vote credits beside it on wide screens."
               />
             </picture>

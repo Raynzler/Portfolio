@@ -48,6 +48,7 @@ export function useScrollScrub(
     let docTop = 0
     let height = 0
     let vh = 0
+    let empty: boolean | undefined
     const measure = () => {
       const r = el.getBoundingClientRect()
       docTop = r.top + window.scrollY
@@ -61,6 +62,12 @@ export function useScrollScrub(
       const denom = enterPx - exitTop || 1
       const p = Math.max(0, Math.min(1, (enterPx - elTop) / denom))
       el.style.setProperty("--p", p.toFixed(4))
+      // Nothing filled yet: CSS holds the rail's moving band, which the browser
+      // would otherwise animate unseen on the main thread.
+      if (empty !== (p === 0)) {
+        empty = p === 0
+        el.dataset.scrub = empty ? "empty" : "filling"
+      }
       const idx = Math.max(0, Math.min(count - 1, Math.floor(p * count)))
       setActive((prev) => (prev === idx ? prev : idx))
     }

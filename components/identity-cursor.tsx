@@ -46,9 +46,8 @@ export function IdentityCursor() {
       const pa = a.closest(".project-action")
       if (pa) {
         const t = (pa.textContent || "").toLowerCase()
-        if (t.includes("live")) return { state: "action", text: "LIVE" }
         if (t.includes("source") || t.includes("code")) return { state: "action", text: "CODE" }
-        return { state: "link", text: "" }
+        return href ? { state: "action", text: "OPEN" } : { state: "link", text: "" }
       }
       if (href.startsWith("http")) return { state: "action", text: "OPEN" }
       return { state: "link", text: "" }

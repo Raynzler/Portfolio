@@ -99,6 +99,11 @@ function subscribeWide(onChange: () => void) {
 export function CvSection() {
   const ref = useRef<HTMLElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-60px 0px" })
+  // The PDF frame exists only while its panel is close. Chrome's PDF viewer
+  // keeps every animation on the page running on the main thread for as long as
+  // it is in the document, even offscreen (about a tenth of a core, idle).
+  const viewerRef = useRef<HTMLDivElement>(null)
+  const nearby = useInView(viewerRef, { margin: "400px 0px" })
   useLiveAttribute(ref)
   // undefined while the probe is in flight, so the panel can distinguish
   // "still checking" from "confirmed missing".
@@ -109,6 +114,7 @@ export function CvSection() {
   const [showText, setShowText] = useState(false)
 
   useEffect(() => {
+    if (!nearby || pdfAvailable !== undefined) return
     let isMounted = true
     const record = (ok: boolean) => {
       if (isMounted) setPdfAvailable(ok)
@@ -119,7 +125,7 @@ export function CvSection() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [nearby, pdfAvailable])
 
   const downloadDisabled = pdfAvailable === false
 
@@ -209,7 +215,7 @@ export function CvSection() {
               </div>
             </motion.div>
 
-            <motion.div variants={staggerItem} className="tron-panel document-viewer rounded-sm">
+            <motion.div ref={viewerRef} variants={staggerItem} className="tron-panel document-viewer rounded-sm">
               <div className="flex items-center justify-between gap-4 border-b border-[rgba(var(--mode-rgb),0.08)] px-5 py-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <FileText className="h-3.5 w-3.5 shrink-0 text-[rgba(var(--mode-rgb),0.5)]" />
@@ -234,7 +240,7 @@ export function CvSection() {
               <div className="relative hidden overflow-hidden p-4 sm:p-6 md:block">
                 <div className="document-scan" aria-hidden="true" />
                 <div className="mx-auto aspect-[8.5/11] max-h-[620px] w-full max-w-[440px] overflow-hidden rounded-[2px] border border-[rgba(var(--mode-rgb),0.14)] bg-[#F1F5F8] shadow-[0_0_36px_rgba(var(--mode-rgb),0.06)]">
-                  {pdfAvailable && wide ? (
+                  {pdfAvailable && wide && nearby ? (
                     // Out of the tab order: in Chrome, focus otherwise drops
                     // into the hidden PDF viewer controls for ~14 presses.
                     // Download and the CV text below carry the content.
