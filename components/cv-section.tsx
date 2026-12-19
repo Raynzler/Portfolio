@@ -31,7 +31,8 @@ const dossier = [
   ["Focus", "Observability, failure testing, cloud cost"],
   ["Education", "M.Sc. Computer Science · RPTU Kaiserslautern"],
   ["Base", "Kaiserslautern, Germany"],
-  ["Open to", `${AVAILABILITY.roles} · ${AVAILABILITY.authorisation}. ${AVAILABILITY.blueCard}`],
+  ["Speaks", "English (professional), Hindi, Urdu, Arabic (basic), German (A2)"],
+  ["Open to", `${AVAILABILITY.roles}. ${AVAILABILITY.elsewhere}. ${AVAILABILITY.authorisation}. ${AVAILABILITY.blueCard}`],
 ]
 
 const capabilities = [
@@ -351,6 +352,13 @@ export function CvSection() {
                           <p className="subsystem-label mb-2">Publication</p>
                           <p className="text-sm leading-relaxed" style={{ color: "var(--foreground-muted)" }}>
                             GridCast · IEEE ICSPCRE 2024 (Paper ID 652), B.E. capstone (submitted)
+                          </p>
+                        </div>
+
+                        <div className="border-t border-[rgba(var(--mode-rgb),0.07)] pt-4">
+                          <p className="subsystem-label mb-2">Community</p>
+                          <p className="text-sm leading-relaxed" style={{ color: "var(--foreground-muted)" }}>
+                            Solana Hacker House (2023, 2024), Berlin Blockchain Week and Solana Summit Germany (2026)
                           </p>
                         </div>
                       </div>

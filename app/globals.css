@@ -1336,6 +1336,15 @@ html:not([data-zone="contact"]) .footer-cursor {
    inside each step (step content-left is 18px from the container border, so
    marker left:64px == 82px from the border), so the rail/fill/playhead use
    left:82px to line up exactly. */
+.incident-note {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: rgba(170, 182, 195, 0.82);
+}
+
 .incident-steps {
   position: relative;
   z-index: 2;
@@ -1585,7 +1594,7 @@ html:not([data-zone="contact"]) .footer-cursor {
   color: rgba(170, 182, 195, 0.78);
 }
 
-/* Durations keep their case: 1m13s, not 1M13S; ~5m, not ~5M. */
+/* Durations keep their case: ~2m40s, not ~2M40S; ~5m, not ~5M. */
 .incident-summary b {
   font-size: 0.92rem;
   font-weight: 500;
@@ -1684,6 +1693,11 @@ html:not([data-zone="contact"]) .footer-cursor {
   .incident-replay[data-open="false"] .incident-toggle { border-bottom-width: 0; }
   .incident-replay[data-open="false"] .incident-board,
   .incident-replay[data-open="false"] .incident-content { display: none; }
+  /* The board gets its own row: beside the title, the longest state
+     (INVESTIGATING) pushed the clock out of the card. Always two rows, so the
+     bar keeps one height as the state changes. */
+  .incident-replay .sentinel-visual-bar { flex-wrap: wrap; row-gap: 8px; }
+  .incident-board { flex-basis: 100%; justify-content: space-between; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */

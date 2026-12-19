@@ -18,7 +18,7 @@ const experiences = [
     // The cost result and the outage lead: the two outcomes a reader should not miss.
     achievements: [
       "Migrated production from EC2 to ECS/Fargate; dynamic task provisioning cut AWS spend 27%, $230 to $168 a month",
-      "Root-caused a three-day chatbot outage to a whitespace character intermittently injected into the integration URL",
+      "Root-caused a three-day silent chatbot outage (no alert, no logs) to a whitespace character intermittently injected into the integration URL",
       "Built the AWS network and access layer: VPC subnets, routing, security groups, S3, and least-privilege IAM scoped separately for founders, developers and logistics staff",
       "GitHub Actions pipelines gating main-branch deploys with rollback, supporting weekly releases",
       "Moved fulfilment off the synchronous checkout path with a BullMQ-on-Redis queue",

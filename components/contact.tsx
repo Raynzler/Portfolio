@@ -68,7 +68,7 @@ export function Contact() {
             className="text-sm leading-relaxed mb-10 max-w-lg"
             style={{ color: "var(--foreground-muted)" }}
           >
-            Open to {AVAILABILITY.roles} · {AVAILABILITY.authorisation}. {AVAILABILITY.blueCard}
+            Open to {AVAILABILITY.roles}. {AVAILABILITY.elsewhere}. {AVAILABILITY.authorisation}. {AVAILABILITY.blueCard}
             <span className="mt-2 block" style={{ color: "var(--foreground-dim)" }}>
               Fastest reach: Telegram or email.
             </span>

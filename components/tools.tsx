@@ -9,11 +9,11 @@ import { SectionHeading } from "@/components/section-heading"
 // that is what makes the caption below the grid true.
 const toolCategories = [
   { name: "Infrastructure", items: ["Docker", "Docker Compose", "Linux", "NGINX", "Kubernetes (foundational)"] },
-  { name: "Observability",  items: ["Prometheus", "PromQL", "Grafana", "Alertmanager", "RED metrics", "SLOs"] },
-  { name: "Cloud",          items: ["AWS", "Cloudflare", "DigitalOcean"] },
-  { name: "Languages",      items: ["Go", "Python", "Bash", "C++"] },
+  { name: "Observability",  items: ["Prometheus", "PromQL", "Grafana", "Alertmanager", "RED metrics", "SLOs", "Incident response"] },
+  { name: "Cloud",          items: ["AWS ECS / Fargate", "EC2", "VPC", "IAM", "S3", "Cloudflare", "DigitalOcean"] },
+  { name: "Languages",      items: ["Go", "Python", "Bash", "C++", "SQL"] },
   { name: "Automation",     items: ["Git", "GitHub Actions", "CI/CD"] },
-  { name: "Security",       items: ["Trivy", "Bandit", "pip-audit", "govulncheck"] },
+  { name: "Security",       items: ["Trivy", "Bandit", "pip-audit", "govulncheck", "Container hardening"] },
   { name: "Storage & APIs", items: ["Redis", "BullMQ", "MySQL", "FastAPI"] },
   { name: "Testing",        items: ["pytest", "chaos engineering"] },
 ]

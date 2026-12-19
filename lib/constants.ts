@@ -16,10 +16,11 @@ export const Z_INDEX = {
 } as const
 
 // One availability statement, used word for word in the hero, the CV dossier
-// and Contact. The Blue Card sentence is the source CV's own wording.
+// and Contact. It says what the CV's work eligibility block says, shorter.
 export const AVAILABILITY = {
-  roles: 'Werkstudent, internship and junior roles in Germany',
-  authorisation: '140 full / 280 half days work authorisation',
+  roles: 'Werkstudent, internship and junior full-time roles in Germany',
+  elsewhere: 'Also full-time in Saudi Arabia, India and remote',
+  authorisation: 'No sponsorship needed in Germany (student permit: 140 full / 280 half days a year)',
   blueCard: 'Completed B.E. is ANABIN-verified, so EU Blue Card eligibility does not depend on finishing the M.Sc.',
 } as const
 

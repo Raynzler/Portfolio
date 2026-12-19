@@ -60,6 +60,8 @@ interface Project {
   title: string
   status: string
   url: string
+  // Says what the link really opens: none of these sites is the running system.
+  linkLabel: string
   repo?: string
   tagline: string
   // The candidate's own part, stated only where both the CV and the repo
@@ -83,8 +85,9 @@ const projects: Project[] = [
     id: "sentinelsol",
     subsystem: "DAEMON",
     title: "SentinelSOL",
-    status: "live",
+    status: "open source",
     url: "https://sentinelsol-sre.vercel.app",
+    linkLabel: "Project site",
     repo: "https://github.com/Raynzler/SentinelSOL",
     tagline: "Separate-process telemetry and anomaly detection for Solana validators.",
     built:
@@ -124,25 +127,26 @@ const projects: Project[] = [
     title: "AutoSRE",
     status: "in development",
     url: "https://auto-sre.vercel.app",
-    repo: "https://github.com/Raynzler/Auto-SRE",
+    linkLabel: "Project site",
+    // No repo link while Raynzler/Auto-SRE is private: it would 404 for visitors.
     tagline: "Chaos engineering platform: inject failure into live services and prove the resilience patterns hold.",
     built:
-      "End to end: the fault-injection control plane, the circuit breaker and rate limiter, RED metrics with SLO alert rules, and the security-scanned CI.",
+      "End to end: the fault-injection control plane, the circuit breaker and rate limiter, RED metrics with SLO alert rules, and the security-scanned CI. I then moved the main API from Python to Go behind a contract suite of over 100 cases.",
     description:
-      "Injects latency, errors, CPU burn and memory pressure into live services through a REST control plane. Experiments are bounded, time-limited and self-reverting. RED metrics via ASGI middleware against a p95 500ms SLO, alerting at 750ms.",
-    stack: ["Python", "FastAPI", "Prometheus", "Docker", "Docker Compose", "GitHub Actions"],
-    deployment: "Docker Compose + GitHub Actions CI/CD",
+      "Injects latency, errors, CPU burn and memory pressure into live services through a REST control plane. Every fault has a hard limit, and the route that stops it can never be injected. RED metrics on every request against a p95 500ms SLO, alerting at 750ms.",
+    stack: ["Go", "Python", "FastAPI", "Prometheus", "Docker", "Docker Compose", "GitHub Actions"],
+    deployment: "Docker Compose",
     award: null,
     pipeline: [
-      { label: "FastAPI service · RED metrics", icon: Server },
+      { label: "Go API + Python services · RED metrics", icon: Server },
       { label: "Prometheus scrape + recording rules", icon: Activity },
-      { label: "Alertmanager thresholds", icon: BellRing },
+      { label: "SLO alert rules · p95, errors, burn rate", icon: BellRing },
       { label: "Runbook-linked alert · human responder", icon: RotateCcw },
     ],
     metrics: [
       { value: "500ms", label: "p95 latency SLO" },
-      { value: "RED", label: "rate · errors · duration" },
-      { value: "CI/CD", label: "GitHub Actions gated" },
+      { value: "100+", label: "API contract cases" },
+      { value: "93.9%", label: "shared library coverage" },
     ],
     notes: [
       {
@@ -155,13 +159,13 @@ const projects: Project[] = [
       },
       {
         title: "Reproducible",
-        body: "The whole stack comes up with one Docker Compose command. Deploys run through GitHub Actions.",
+        body: "The whole stack comes up with one Docker Compose command. GitHub Actions tests, scans and tags releases.",
       },
     ],
     architecture: [
-      { label: "Metric", icon: Activity, body: "RED metrics on every request through ASGI middleware, against a p95 500ms SLO." },
-      { label: "Alert", icon: BellRing, body: "The budget breaches; Alertmanager fires, grouped and deduplicated by severity." },
-      { label: "Bound", icon: Workflow, body: "Every experiment is capped at two layers, time-limited and self-reverting; the control plane is exempt from injection." },
+      { label: "Metric", icon: Activity, body: "RED metrics on every request through middleware, against a p95 500ms SLO." },
+      { label: "Alert", icon: BellRing, body: "The budget breaches and a Prometheus rule fires, carrying a severity and a runbook link." },
+      { label: "Bound", icon: Workflow, body: "Every fault is range-checked. CPU and memory faults end on their own; latency and errors stay on until reset. The control plane is exempt from injection." },
       { label: "Recovery", icon: RotateCcw, body: "Per-client token-bucket rate limiting returns 429 with Retry-After; a three-state circuit breaker sheds load from a failing dependency." },
       { label: "Healthy", icon: ShieldCheck, body: "Readiness returns 503 while a dependency's breaker is open. Auto-remediation is deliberately out of scope." },
     ],
@@ -179,11 +183,11 @@ const projects: Project[] = [
         "Keep remediation human: the platform observes and notifies, so a failure stays visible instead of being masked by an automatic restart.",
       ],
       lessons: [
-        "Blast radius is the whole design. Bounds at two layers, and an abort path that can never be made unreachable.",
+        "Blast radius is the whole design: hard limits on every fault, and an abort path that can never be made unreachable.",
         "Any action that can loop needs a circuit breaker, or the recovery becomes the incident.",
       ],
       failureModes: [
-        "An experiment that outlives its window: bounds are enforced at module and per-request layers, every experiment self-reverts, and the control plane is exempt from injection so the abort path stays reachable.",
+        "A forgotten experiment: latency and error faults stay on until someone resets them. So an alert fires once a fault has been active for a minute, and the control plane is exempt from injection, so the reset always works.",
       ],
     },
   },
@@ -191,11 +195,12 @@ const projects: Project[] = [
     id: "gridcast",
     subsystem: "VECTOR",
     title: "GridCast",
-    status: "shipped",
+    status: "B.E. capstone",
     url: "https://heatwave-watch-system.vercel.app",
+    linkLabel: "Front end",
     tagline: "LSTM-based regional temperature forecasting system.",
     description:
-      "28 LSTM models across 7 regions × 4 IMD seasons. 70 years of daily max temperature grids (1951–2021). 14-step input window, 7-step forecast. Optuna TPE per-subset hyperparameter search.",
+      "28 LSTM models across 7 regions × 4 IMD seasons. 70 years of daily max temperature grids (1951–2021). 14-step input window, 7-step forecast. Optuna TPE per-subset hyperparameter search. Only the front end is hosted: the forecast API runs locally, so forecasts don't load there.",
     stack: ["Python", "TensorFlow", "Keras", "LSTM", "Flask", "React.js", "Optuna", "GeoPandas"],
     deployment: "Flask inference API + React frontend",
     publication: "IEEE ICSPCRE 2024 · Paper ID 652 (submitted)",
@@ -257,9 +262,9 @@ const projects: Project[] = [
 ]
 
 const statusColors = {
-  live:    { bg: "rgba(var(--mode-rgb), 0.08)",  text: "var(--cyan-bright)", dot: "var(--cyan-bright)"  },
+  "open source": { bg: "rgba(var(--mode-rgb), 0.08)",  text: "var(--cyan-bright)", dot: "var(--cyan-bright)"  },
   "in development": { bg: "rgba(var(--mode-rgb), 0.05)", text: "var(--cyan)", dot: "var(--cyan)" },
-  shipped: { bg: "rgba(107, 118, 132, 0.12)",    text: "var(--foreground-muted)", dot: "var(--foreground-dim)"  },
+  "B.E. capstone": { bg: "rgba(107, 118, 132, 0.12)",    text: "var(--foreground-muted)", dot: "var(--foreground-dim)"  },
 } as const
 
 const sentinelPipeline: PipelineNode[] = [
@@ -477,7 +482,7 @@ function ProjectActions({
         className="project-action project-action-primary cta-sheen"
       >
         <ExternalLink aria-hidden="true" />
-        <span>Live System</span>
+        <span>{project.linkLabel}</span>
       </Link>
       {project.repo && (
         <Link
@@ -517,7 +522,7 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
   const online = useGridOnline()
   const powered = isInView && online
   useLiveAttribute(ref)
-  const sc = statusColors[project.status as keyof typeof statusColors] ?? statusColors.shipped
+  const sc = statusColors[project.status as keyof typeof statusColors] ?? statusColors["B.E. capstone"]
   const [showNotes, setShowNotes] = useState(false)
   const notesRef = useRef<HTMLDivElement>(null)
   // The notes sit far below the panel top, so their toggle gets its own
@@ -563,7 +568,7 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
               className="status-dot w-1 h-1 rounded-full"
               style={{
                 background: sc.dot,
-                ...(project.status === "live"
+                ...(project.status === "in development"
                   ? { animation: "pulse-dot 3s ease-in-out infinite", boxShadow: `0 0 4px ${sc.dot}` }
                   : {}),
               }}

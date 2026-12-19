@@ -21,7 +21,7 @@ import { IdentityRing } from "@/components/identity-ring"
 
 const proof = [
   { label: "AWARD · 2026", value: "Winner · Superteam Germany Solana Ideathon" },
-  { label: "LIVE SYSTEM", value: "SentinelSOL · Solana validator observability" },
+  { label: "OPEN SOURCE", value: "SentinelSOL · Solana validator observability" },
   { label: "M.SC.", value: "Distributed Systems · RPTU Kaiserslautern" },
   { label: "PRODUCTION", value: "Sole DevOps owner · −27% AWS spend · $230→$168/mo" },
 ]
@@ -144,7 +144,7 @@ export function Landing() {
                   className="mt-0.5 block text-xs sm:text-[0.8125rem] leading-relaxed"
                   style={{ color: "var(--foreground-muted)" }}
                 >
-                  {AVAILABILITY.authorisation}. {AVAILABILITY.blueCard}
+                  {AVAILABILITY.elsewhere}. {AVAILABILITY.authorisation}. {AVAILABILITY.blueCard}
                 </span>
               </p>
             </div>
